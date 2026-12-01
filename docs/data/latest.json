@@ -1,6 +1,6 @@
 {
- "asof": "2026-11-30",
- "score": -13,
+ "asof": "2026-12-01",
+ "score": -4,
  "regime": {
   "key": "neutral",
   "label": "중립",
@@ -73,10 +73,10 @@
      "id": "hy_spread",
      "pillar": "credit",
      "name": "하이일드 신용 스프레드",
-     "value": 3.68,
+     "value": 3.6,
      "unit": "%",
-     "change": 1.08,
-     "change_label": "3개월 +108bp · 최근 3년 백분위 95% (낮을수록 양호)",
+     "change": 0.97,
+     "change_label": "3개월 +97bp · 최근 3년 백분위 94% (낮을수록 양호)",
      "signal": -1,
      "note": "신용 스트레스 확대 — 주식보다 먼저 경고하는 경우 많음",
      "info": false
@@ -111,8 +111,8 @@
      "name": "하이일드채 vs 국채 (HYG/IEF)",
      "value": null,
      "unit": "",
-     "change": -2.375,
-     "change_label": "3개월 상대 -2.4%p",
+     "change": -1.735,
+     "change_label": "3개월 상대 -1.7%p",
      "signal": -1,
      "note": "채권시장이 안전자산으로 도피",
      "info": false
@@ -135,7 +135,7 @@
    "id": "internals",
    "name": "시장 내부 신호",
    "weight": 0.25,
-   "score": -12,
+   "score": 25,
    "indicators": [
     {
      "id": "rs_KRE",
@@ -143,8 +143,8 @@
      "name": "지역은행 (KRE) vs S&P500",
      "value": null,
      "unit": "",
-     "change": -0.878,
-     "change_label": "3개월 상대 -0.9%p",
+     "change": -1.751,
+     "change_label": "3개월 상대 -1.8%p",
      "signal": 0,
      "note": "시장과 비슷",
      "info": false
@@ -155,10 +155,10 @@
      "name": "운송 (IYT) vs S&P500",
      "value": null,
      "unit": "",
-     "change": 1.318,
-     "change_label": "3개월 상대 +1.3%p",
-     "signal": 0,
-     "note": "시장과 비슷",
+     "change": 3.693,
+     "change_label": "3개월 상대 +3.7%p",
+     "signal": 1,
+     "note": "시장보다 강함",
      "info": false
     },
     {
@@ -167,8 +167,8 @@
      "name": "주택건설 (XHB) vs S&P500",
      "value": null,
      "unit": "",
-     "change": 4.713,
-     "change_label": "3개월 상대 +4.7%p",
+     "change": 5.154,
+     "change_label": "3개월 상대 +5.2%p",
      "signal": 1,
      "note": "시장보다 강함",
      "info": false
@@ -179,8 +179,8 @@
      "name": "소매 (XRT) vs S&P500",
      "value": null,
      "unit": "",
-     "change": 8.078,
-     "change_label": "3개월 상대 +8.1%p",
+     "change": 6.442,
+     "change_label": "3개월 상대 +6.4%p",
      "signal": 1,
      "note": "시장보다 강함",
      "info": false
@@ -191,8 +191,8 @@
      "name": "반도체 (SMH) vs S&P500",
      "value": null,
      "unit": "",
-     "change": -15.084,
-     "change_label": "3개월 상대 -15.1%p",
+     "change": -11.486,
+     "change_label": "3개월 상대 -11.5%p",
      "signal": -1,
      "note": "시장보다 약함",
      "info": false
@@ -203,8 +203,8 @@
      "name": "소형주 (IWM) vs S&P500",
      "value": null,
      "unit": "",
-     "change": -2.461,
-     "change_label": "3개월 상대 -2.5%p",
+     "change": -2.118,
+     "change_label": "3개월 상대 -2.1%p",
      "signal": -1,
      "note": "시장보다 약함",
      "info": false
@@ -215,10 +215,10 @@
      "name": "경기소비재 vs 필수소비재",
      "value": null,
      "unit": "",
-     "change": -4.636,
-     "change_label": "3개월 상대 -4.6%p",
-     "signal": -1,
-     "note": "방어주로 이동 — 경기 둔화 우려",
+     "change": -0.846,
+     "change_label": "3개월 상대 -0.8%p",
+     "signal": 0,
+     "note": "중립",
      "info": false
     },
     {
@@ -227,10 +227,10 @@
      "name": "구리/금 비율",
      "value": null,
      "unit": "",
-     "change": 1.041,
-     "change_label": "3개월 상대 +1.0%p",
-     "signal": 0,
-     "note": "중립",
+     "change": 3.143,
+     "change_label": "3개월 상대 +3.1%p",
+     "signal": 1,
+     "note": "실물경기 기대 상승",
      "info": false
     }
    ]
@@ -245,10 +245,10 @@
      "id": "trend_SPY",
      "pillar": "trend",
      "name": "S&P500 추세",
-     "value": 732.92,
+     "value": 738.96,
      "unit": "",
-     "change": 0.226,
-     "change_label": "200일선 대비 +0.2%",
+     "change": 1.009,
+     "change_label": "200일선 대비 +1.0%",
      "signal": 1,
      "note": "200일선 위 + 200일선 상승 — 상승 추세",
      "info": false
@@ -259,8 +259,8 @@
      "name": "50일선 vs 200일선",
      "value": null,
      "unit": "",
-     "change": 3.468,
-     "change_label": "격차 +3.5%",
+     "change": 3.33,
+     "change_label": "격차 +3.3%",
      "signal": 1,
      "note": "골든크로스 상태",
      "info": false
@@ -271,8 +271,8 @@
      "name": "시장 폭 (동일가중 vs 시총가중)",
      "value": null,
      "unit": "",
-     "change": 3.815,
-     "change_label": "3개월 상대 +3.8%p",
+     "change": 3.525,
+     "change_label": "3개월 상대 +3.5%p",
      "signal": 1,
      "note": "상승이 넓게 퍼짐",
      "info": false
@@ -287,10 +287,10 @@
     "id": "trend_^KS11",
     "pillar": "korea",
     "name": "코스피 추세",
-    "value": 5284.58,
+    "value": 5221.17,
     "unit": "",
-    "change": -18.899,
-    "change_label": "200일선 대비 -18.9%",
+    "change": -19.878,
+    "change_label": "200일선 대비 -19.9%",
     "signal": 0,
     "note": "추세 전환 구간",
     "info": false
@@ -299,10 +299,10 @@
     "id": "trend_^KQ11",
     "pillar": "korea",
     "name": "코스닥 추세",
-    "value": 731.72,
+    "value": 736.55,
     "unit": "",
-    "change": -21.804,
-    "change_label": "200일선 대비 -21.8%",
+    "change": -21.463,
+    "change_label": "200일선 대비 -21.5%",
     "signal": -1,
     "note": "200일선 아래 + 200일선 하락 — 하락 추세",
     "info": false
@@ -311,9 +311,9 @@
     "id": "usdkrw",
     "pillar": "korea",
     "name": "원/달러 환율",
-    "value": 1327.28,
+    "value": 1326.85,
     "unit": "원",
-    "change": -2.29,
+    "change": -2.322,
     "change_label": "3개월 -2.3%",
     "signal": 1,
     "note": "원화 강세 — 외국인 자금 유입에 우호",
@@ -325,8 +325,8 @@
     "name": "한국 vs 신흥국 (EWY/EEM)",
     "value": null,
     "unit": "",
-    "change": -9.133,
-    "change_label": "3개월 상대 -9.1%p",
+    "change": -5.864,
+    "change_label": "3개월 상대 -5.9%p",
     "signal": -1,
     "note": "한국 소외",
     "info": false
@@ -334,61 +334,61 @@
   ]
  },
  "brief": {
-  "headline": "종합 -13점 · 중립",
+  "headline": "종합 -4점 · 중립",
   "stance": "시장 내부 지표는 강하지만 유동성은 역풍인 상태입니다.",
   "leadership": "주도: 소매, 주택건설 / 부진: 반도체",
   "korea": "한국 시장 신호 엇갈림",
   "supports": [
    "M2 통화량 (전년비): YoY +5.9% — 통화량 빠르게 증가",
-   "주택건설 (XHB) vs S&P500: 3개월 상대 +4.7%p — 시장보다 강함",
-   "소매 (XRT) vs S&P500: 3개월 상대 +8.1%p — 시장보다 강함",
-   "S&P500 추세: 200일선 대비 +0.2% — 200일선 위 + 200일선 상승 — 상승 추세"
+   "운송 (IYT) vs S&P500: 3개월 상대 +3.7%p — 시장보다 강함",
+   "주택건설 (XHB) vs S&P500: 3개월 상대 +5.2%p — 시장보다 강함",
+   "소매 (XRT) vs S&P500: 3개월 상대 +6.4%p — 시장보다 강함"
   ],
   "risks": [
    "연방기금금리 방향: 3개월 +25bp — 연준이 금리를 올리는 중",
-   "하이일드 신용 스프레드: 3개월 +108bp · 최근 3년 백분위 95% (낮을수록 양호) — 신용 스트레스 확대 — 주식보다 먼저 경고하는 경우 많음",
+   "하이일드 신용 스프레드: 3개월 +97bp · 최근 3년 백분위 94% (낮을수록 양호) — 신용 스트레스 확대 — 주식보다 먼저 경고하는 경우 많음",
    "10년 실질금리: 3개월 +37bp — 실질금리 상승 — 밸류에이션 압박",
    "달러지수 (광의): 3개월 +4.4% — 달러 강세 — 글로벌 유동성 긴축"
   ],
   "watch": [
    "순유동성 (연준자산−TGA−역레포): 13주 +50B (+0.9%) — 유동성 큰 변화 없음",
    "연준 총자산 (QE/QT): 13주 +0.0% — 대차대조표 정체",
-   "지역은행 (KRE) vs S&P500: 3개월 상대 -0.9%p — 시장과 비슷"
+   "지역은행 (KRE) vs S&P500: 3개월 상대 -1.8%p — 시장과 비슷"
   ]
  },
  "stress": {
-  "asof": "2026-11-30",
-  "score": 60,
+  "asof": "2026-12-01",
+  "score": 55,
   "zone": {
-   "key": "high",
-   "label": "높음"
+   "key": "normal",
+   "label": "보통"
   },
-  "change_4w": 2,
+  "change_4w": -3,
   "peak_8w": 64,
   "components": [
    {
-    "id": "vix_term",
-    "name": "VIX / VIX3M (단기 공포 쏠림)",
-    "value": 0.97,
-    "percentile": 83
-   },
-   {
-    "id": "vix",
-    "name": "VIX (공포지수)",
-    "value": 21.96,
-    "percentile": 72
-   },
-   {
     "id": "spy_dd",
     "name": "S&P500 52주 고점 대비 낙폭",
-    "value": 0.059,
-    "percentile": 72
+    "value": 0.052,
+    "percentile": 69
+   },
+   {
+    "id": "vix_term",
+    "name": "VIX / VIX3M (단기 공포 쏠림)",
+    "value": 0.93,
+    "percentile": 68
    },
    {
     "id": "nfci",
     "name": "시카고 연은 금융여건",
     "value": -0.444,
     "percentile": 62
+   },
+   {
+    "id": "vix",
+    "name": "VIX (공포지수)",
+    "value": 19.45,
+    "percentile": 61
    },
    {
     "id": "stlfsi",
@@ -817,12 +817,12 @@
     64
    ],
    [
-    "2026-11-30",
-    60
+    "2026-12-01",
+    55
    ]
   ]
  },
- "generated_at": "2026-12-01T12:50+00:00",
+ "generated_at": "2026-12-01T19:31+00:00",
  "sample": false,
  "missing": [],
  "charts": {
@@ -2022,55 +2022,55 @@
    ],
    [
     "2026-12-02",
-    5829.8,
-    732.92
+    5829.4,
+    738.96
    ]
   ],
   "relative": [
    {
     "ticker": "XLP",
     "name": "필수소비재",
-    "rel": 12.25
-   },
-   {
-    "ticker": "XRT",
-    "name": "소매",
-    "rel": 8.08
+    "rel": 9.3
    },
    {
     "ticker": "XLY",
     "name": "경기소비재",
-    "rel": 7.61
+    "rel": 8.46
+   },
+   {
+    "ticker": "XRT",
+    "name": "소매",
+    "rel": 6.44
    },
    {
     "ticker": "XHB",
     "name": "주택건설",
-    "rel": 4.71
-   },
-   {
-    "ticker": "RSP",
-    "name": "동일가중",
-    "rel": 3.81
+    "rel": 5.15
    },
    {
     "ticker": "IYT",
     "name": "운송",
-    "rel": 1.32
+    "rel": 3.69
+   },
+   {
+    "ticker": "RSP",
+    "name": "동일가중",
+    "rel": 3.53
    },
    {
     "ticker": "KRE",
     "name": "지역은행",
-    "rel": -0.88
+    "rel": -1.75
    },
    {
     "ticker": "IWM",
     "name": "소형주",
-    "rel": -2.46
+    "rel": -2.12
    },
    {
     "ticker": "SMH",
     "name": "반도체",
-    "rel": -15.08
+    "rel": -11.49
    }
   ]
  }
