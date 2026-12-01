@@ -1,0 +1,427 @@
+{
+ "meta": {
+  "sample": false,
+  "train": [
+   "1999-01-01",
+   "2018-12-31"
+  ],
+  "test_start": "2019-01-01",
+  "first_score": "1998-01-23",
+  "last": "2026-11-30",
+  "components_avg": 5.48
+ },
+ "h1_train": {
+  "rho": -0.153,
+  "n": 40,
+  "t": -0.96
+ },
+ "h1_train_overlap": {
+  "rho": -0.11,
+  "n": 1017,
+  "t": -3.54
+ },
+ "quint_train": [
+  {
+   "weeks": 204,
+   "mean_3m": 2.35,
+   "mean_6m": 5.5,
+   "hit_6m": 88.2,
+   "worst3m_mean": -2.69,
+   "dd10_rate": 0.0,
+   "bucket": "Q1 낮음 [12~29]"
+  },
+  {
+   "weeks": 203,
+   "mean_3m": 3.07,
+   "mean_6m": 5.01,
+   "hit_6m": 81.3,
+   "worst3m_mean": -3.04,
+   "dd10_rate": 4.4,
+   "bucket": "Q2 [29~42]"
+  },
+  {
+   "weeks": 203,
+   "mean_3m": 2.75,
+   "mean_6m": 5.84,
+   "hit_6m": 79.3,
+   "worst3m_mean": -4.1,
+   "dd10_rate": 12.8,
+   "bucket": "Q3 [42~65]"
+  },
+  {
+   "weeks": 203,
+   "mean_3m": 0.73,
+   "mean_6m": 1.42,
+   "hit_6m": 58.6,
+   "worst3m_mean": -7.13,
+   "dd10_rate": 27.6,
+   "bucket": "Q4 [65~84]"
+  },
+  {
+   "weeks": 204,
+   "mean_3m": 0.23,
+   "mean_6m": 0.36,
+   "hit_6m": 48.5,
+   "worst3m_mean": -9.29,
+   "dd10_rate": 34.3,
+   "bucket": "Q5 높음 [84~100]"
+  }
+ ],
+ "zones_train": [
+  {
+   "weeks": 364,
+   "mean_3m": 2.72,
+   "mean_6m": 5.39,
+   "hit_6m": 85.7,
+   "worst3m_mean": -2.79,
+   "dd10_rate": 1.1,
+   "bucket": "낮음 0~40"
+  },
+  {
+   "weeks": 207,
+   "mean_3m": 2.64,
+   "mean_6m": 5.7,
+   "hit_6m": 79.2,
+   "worst3m_mean": -3.95,
+   "dd10_rate": 12.6,
+   "bucket": "보통 40~60"
+  },
+  {
+   "weeks": 164,
+   "mean_3m": 1.53,
+   "mean_6m": 2.54,
+   "hit_6m": 65.9,
+   "worst3m_mean": -6.26,
+   "dd10_rate": 22.0,
+   "bucket": "높음 60~80"
+  },
+  {
+   "weeks": 282,
+   "mean_3m": 0.23,
+   "mean_6m": 0.46,
+   "hit_6m": 49.6,
+   "worst3m_mean": -8.81,
+   "dd10_rate": 33.7,
+   "bucket": "극단 80~100"
+  }
+ ],
+ "all_train": {
+  "weeks": 1017,
+  "mean_3m": 1.82,
+  "mean_6m": 3.63,
+  "hit_6m": 71.2,
+  "worst3m_mean": -5.25,
+  "dd10_rate": 15.8
+ },
+ "h1_test": {
+  "rho": 0.136,
+  "n": 15,
+  "t": 0.49
+ },
+ "h1_test_overlap": {
+  "rho": 0.295,
+  "n": 387,
+  "t": 6.06
+ },
+ "quint_test": [
+  {
+   "weeks": 80,
+   "mean_3m": 2.19,
+   "mean_6m": 6.3,
+   "hit_6m": 78.7,
+   "worst3m_mean": -4.66,
+   "dd10_rate": 5.0,
+   "bucket": "Q1 낮음 [17~27]"
+  },
+  {
+   "weeks": 80,
+   "mean_3m": 1.59,
+   "mean_6m": 5.13,
+   "hit_6m": 78.9,
+   "worst3m_mean": -5.37,
+   "dd10_rate": 16.2,
+   "bucket": "Q2 [27~36]"
+  },
+  {
+   "weeks": 80,
+   "mean_3m": 3.98,
+   "mean_6m": 7.66,
+   "hit_6m": 81.8,
+   "worst3m_mean": -4.89,
+   "dd10_rate": 10.0,
+   "bucket": "Q3 [36~47]"
+  },
+  {
+   "weeks": 80,
+   "mean_3m": 4.89,
+   "mean_6m": 9.01,
+   "hit_6m": 79.7,
+   "worst3m_mean": -4.52,
+   "dd10_rate": 15.0,
+   "bucket": "Q4 [47~61]"
+  },
+  {
+   "weeks": 80,
+   "mean_3m": 7.39,
+   "mean_6m": 12.85,
+   "hit_6m": 82.5,
+   "worst3m_mean": -4.59,
+   "dd10_rate": 15.0,
+   "bucket": "Q5 높음 [61~97]"
+  }
+ ],
+ "zones_test": [
+  {
+   "weeks": 190,
+   "mean_3m": 2.11,
+   "mean_6m": 5.77,
+   "hit_6m": 78.3,
+   "worst3m_mean": -4.97,
+   "dd10_rate": 10.5,
+   "bucket": "낮음 0~40"
+  },
+  {
+   "weeks": 122,
+   "mean_3m": 4.51,
+   "mean_6m": 8.54,
+   "hit_6m": 81.5,
+   "worst3m_mean": -4.79,
+   "dd10_rate": 13.9,
+   "bucket": "보통 40~60"
+  },
+  {
+   "weeks": 72,
+   "mean_3m": 5.44,
+   "mean_6m": 10.38,
+   "hit_6m": 79.2,
+   "worst3m_mean": -4.85,
+   "dd10_rate": 15.3,
+   "bucket": "높음 60~80"
+  },
+  {
+   "weeks": 16,
+   "mean_3m": 16.2,
+   "mean_6m": 24.4,
+   "hit_6m": 100.0,
+   "worst3m_mean": -2.88,
+   "dd10_rate": 6.2,
+   "bucket": "극단 80~100"
+  }
+ ],
+ "all_test": {
+  "weeks": 400,
+  "mean_3m": 4.01,
+  "mean_6m": 8.25,
+  "hit_6m": 80.4,
+  "worst3m_mean": -4.81,
+  "dd10_rate": 12.2
+ },
+ "h2_train_holds": true,
+ "h2_test_holds": true,
+ "h3_grid_train": [
+  {
+   "x": 70,
+   "turn": "none",
+   "label": "스트레스 ≥70 + 공포만",
+   "weeks": 374,
+   "mean_3m": 0.39,
+   "mean_6m": 0.84,
+   "hit_6m": 52.7,
+   "worst3m_mean": -8.36,
+   "dd10_rate": 31.0,
+   "episodes": 11,
+   "excess_6m": -2.79
+  },
+  {
+   "x": 70,
+   "turn": "receding",
+   "label": "스트레스 ≥70 + 스트레스 4주 −10점 이상 하락",
+   "weeks": 62,
+   "mean_3m": -0.2,
+   "mean_6m": 2.47,
+   "hit_6m": 66.1,
+   "worst3m_mean": -5.54,
+   "dd10_rate": 21.0,
+   "episodes": 25,
+   "excess_6m": -1.16
+  },
+  {
+   "x": 70,
+   "turn": "liquidity",
+   "label": "스트레스 ≥70 + 순유동성 13주 증가",
+   "weeks": 144,
+   "mean_3m": -1.13,
+   "mean_6m": 1.5,
+   "hit_6m": 61.8,
+   "worst3m_mean": -9.47,
+   "dd10_rate": 34.0,
+   "episodes": 10,
+   "excess_6m": -2.13
+  },
+  {
+   "x": 80,
+   "turn": "none",
+   "label": "스트레스 ≥80 + 공포만",
+   "weeks": 282,
+   "mean_3m": 0.23,
+   "mean_6m": 0.46,
+   "hit_6m": 49.6,
+   "worst3m_mean": -8.81,
+   "dd10_rate": 33.7,
+   "episodes": 12,
+   "excess_6m": -3.16
+  },
+  {
+   "x": 80,
+   "turn": "receding",
+   "label": "스트레스 ≥80 + 스트레스 4주 −10점 이상 하락",
+   "weeks": 41,
+   "mean_3m": -0.82,
+   "mean_6m": 1.53,
+   "hit_6m": 65.9,
+   "worst3m_mean": -6.27,
+   "dd10_rate": 24.4,
+   "episodes": 17,
+   "excess_6m": -2.1
+  },
+  {
+   "x": 80,
+   "turn": "liquidity",
+   "label": "스트레스 ≥80 + 순유동성 13주 증가",
+   "weeks": 114,
+   "mean_3m": -1.59,
+   "mean_6m": 1.36,
+   "hit_6m": 63.2,
+   "worst3m_mean": -10.63,
+   "dd10_rate": 38.6,
+   "episodes": 9,
+   "excess_6m": -2.27
+  },
+  {
+   "x": 90,
+   "turn": "none",
+   "label": "스트레스 ≥90 + 공포만",
+   "weeks": 127,
+   "mean_3m": 1.21,
+   "mean_6m": 2.03,
+   "hit_6m": 48.8,
+   "worst3m_mean": -9.51,
+   "dd10_rate": 35.4,
+   "episodes": 11,
+   "excess_6m": -1.59
+  },
+  {
+   "x": 90,
+   "turn": "receding",
+   "label": "스트레스 ≥90 + 스트레스 4주 −10점 이상 하락",
+   "weeks": 7,
+   "mean_3m": -2.88,
+   "mean_6m": -1.24,
+   "hit_6m": 57.1,
+   "worst3m_mean": -7.27,
+   "dd10_rate": 28.6,
+   "episodes": 4,
+   "excess_6m": -4.86
+  },
+  {
+   "x": 90,
+   "turn": "liquidity",
+   "label": "스트레스 ≥90 + 순유동성 13주 증가",
+   "weeks": 50,
+   "mean_3m": -6.7,
+   "mean_6m": -5.73,
+   "hit_6m": 48.0,
+   "worst3m_mean": -17.55,
+   "dd10_rate": 72.0,
+   "episodes": 2,
+   "excess_6m": -9.35
+  }
+ ],
+ "h3_chosen": {
+  "x": 70,
+  "turn": "receding",
+  "label": "스트레스 ≥70 + 스트레스 4주 −10점 이상 하락",
+  "weeks": 62,
+  "mean_3m": -0.2,
+  "mean_6m": 2.47,
+  "hit_6m": 66.1,
+  "worst3m_mean": -5.54,
+  "dd10_rate": 21.0,
+  "episodes": 25,
+  "excess_6m": -1.16
+ },
+ "h3_test": {
+  "weeks": 40,
+  "mean_3m": 4.09,
+  "mean_6m": 8.8,
+  "hit_6m": 85.0,
+  "worst3m_mean": -4.47,
+  "dd10_rate": 17.5,
+  "episodes": 9,
+  "dates": [
+   "2019-01-18",
+   "2019-01-25",
+   "2019-02-01",
+   "2019-02-08",
+   "2019-02-15",
+   "2019-02-22",
+   "2020-05-08",
+   "2020-05-29",
+   "2020-06-05",
+   "2020-07-17",
+   "2020-07-24",
+   "2020-07-31",
+   "2020-08-07",
+   "2020-08-14",
+   "2020-08-21",
+   "2020-11-13",
+   "2020-11-20",
+   "2020-11-27",
+   "2020-12-04",
+   "2020-12-18",
+   "2022-03-25",
+   "2022-04-01",
+   "2022-04-08",
+   "2022-07-29",
+   "2022-08-05",
+   "2022-08-12",
+   "2022-08-19",
+   "2022-11-04",
+   "2022-11-11",
+   "2022-11-18",
+   "2022-11-25",
+   "2022-12-02",
+   "2023-04-14",
+   "2023-04-21",
+   "2023-04-28",
+   "2025-05-09",
+   "2025-05-16",
+   "2025-05-23",
+   "2025-05-30",
+   "2025-06-06"
+  ],
+  "pass_mean": true,
+  "pass_hit": true,
+  "pass_episodes": true,
+  "passed": true
+ },
+ "h3_test_baseline": {
+  "weeks": 387,
+  "mean_3m": 4.13,
+  "mean_6m": 8.25,
+  "hit_6m": 80.4,
+  "worst3m_mean": -4.85,
+  "dd10_rate": 12.7
+ },
+ "h3_test_fear_only": {
+  "weeks": 42,
+  "mean_3m": 9.21,
+  "mean_6m": 14.83,
+  "hit_6m": 85.7,
+  "worst3m_mean": -4.44,
+  "dd10_rate": 7.1,
+  "episodes": 8
+ },
+ "gauge_passed": true,
+ "signal_passed": true
+}
