@@ -57,12 +57,12 @@ def hard_timeout(seconds: int, label: str):
         signal.signal(signal.SIGALRM, old)
 
 
-def _fred_api(series_id: str, key: str) -> pd.Series:
+def _fred_api(series_id: str, key: str, start: str | None = None) -> pd.Series:
     import requests
     r = requests.get(
         "https://api.stlouisfed.org/fred/series/observations",
         params={"series_id": series_id, "api_key": key,
-                "file_type": "json", "observation_start": START},
+                "file_type": "json", "observation_start": start or START},
         timeout=(5, 20),
     )
     r.raise_for_status()
@@ -70,11 +70,11 @@ def _fred_api(series_id: str, key: str) -> pd.Series:
     return pd.Series({pd.Timestamp(o["date"]): float(o["value"]) for o in obs if o["value"] not in (".", "")})
 
 
-def _fred_csv(series_id: str) -> pd.Series:
+def _fred_csv(series_id: str, start: str | None = None) -> pd.Series:
     import requests
     r = requests.get(
         "https://fred.stlouisfed.org/graph/fredgraph.csv",
-        params={"id": series_id, "cosd": START}, timeout=(5, 20),
+        params={"id": series_id, "cosd": start or START}, timeout=(5, 20),
         headers={"User-Agent": "Mozilla/5.0"},
     )
     r.raise_for_status()
@@ -82,9 +82,9 @@ def _fred_csv(series_id: str) -> pd.Series:
     return pd.Series(pd.to_numeric(df.iloc[:, 1], errors="coerce").values, index=pd.to_datetime(df.iloc[:, 0]))
 
 
-def fetch_fred(series_id: str) -> pd.Series:
+def fetch_fred(series_id: str, start: str | None = None) -> pd.Series:
     key = os.getenv("FRED_API_KEY")
-    sources = ([("API", lambda: _fred_api(series_id, key))] if key else []) + [("CSV", lambda: _fred_csv(series_id))]
+    sources = ([("API", lambda: _fred_api(series_id, key, start))] if key else []) + [("CSV", lambda: _fred_csv(series_id, start))]
     errors = []
     for name, fn in sources:
         for attempt in range(2):
