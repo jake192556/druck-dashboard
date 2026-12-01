@@ -274,6 +274,27 @@ def report(meta, corr, pillar_corr, regimes, quint, strat, periods, coverage) ->
     return "\n".join(L) + "\n"
 
 
+def write_validation(res: dict) -> None:
+    """앱 화면용 한 줄 요약 (docs/data/validation.json)."""
+    c3 = res["corr"]["3m"]
+    strat = {s["strategy"]: s for s in res["strategies"]}
+    bh = strat.get("그냥 보유 (Buy & Hold)", {})
+    on = strat.get("점수 ≥ 15 일 때만 보유", {})
+    v = {
+        "period": f"{res['meta']['start'][:7]} ~ {res['meta']['end'][:7]}",
+        "weeks": res["meta"]["weeks"],
+        "rho_3m": None if c3["rho_nonoverlap"] is None else round(c3["rho_nonoverlap"], 3),
+        "t_3m": None if c3["t_nonoverlap"] is None else round(c3["t_nonoverlap"], 2),
+        "predictive": bool(c3["t_nonoverlap"] is not None and abs(c3["t_nonoverlap"]) >= 2),
+        "bh": {"cagr": bh.get("cagr"), "mdd": bh.get("max_drawdown")},
+        "score_on": {"cagr": on.get("cagr"), "mdd": on.get("max_drawdown")},
+        "report_url": "https://github.com/jake192556/druck-dashboard/blob/main/backtest/REPORT.md",
+        "sample": res["meta"].get("sample", False),
+    }
+    if not v["sample"]:
+        (ROOT / "docs" / "data" / "validation.json").write_text(json.dumps(v, ensure_ascii=False, indent=1), "utf-8")
+
+
 def main():
     sample = "--sample" in sys.argv
     OUT.mkdir(exist_ok=True)
@@ -321,6 +342,7 @@ def main():
            "strategies": strat, "periods": periods, "coverage": coverage, "curves": curves}
     (OUT / "results.json").write_text(json.dumps(res, ensure_ascii=False, indent=1, default=float), "utf-8")
     (OUT / "REPORT.md").write_text(report(meta, corr, pillar_corr, regimes, quint, strat, periods, coverage), "utf-8")
+    write_validation(res)
     print((OUT / "REPORT.md").read_text("utf-8"))
 
 

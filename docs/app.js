@@ -193,6 +193,23 @@
     $("app").prepend(b);
   }
 
+  async function loadValidation() {
+    try {
+      const r = await fetch(`data/validation.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!r.ok) return;
+      const v = await r.json();
+      const pct = (x) => (x == null ? "–" : `${x > 0 ? "+" : ""}${x}%`);
+      const head = v.predictive
+        ? `${v.period} 주간 백테스트(${v.weeks}주)에서 점수와 이후 3개월 SPY 수익률 사이에 통계적으로 의미 있는 관계가 있었습니다.`
+        : `${v.period} 주간 백테스트(${v.weeks}주)에서 이 점수는 이후 1~6개월 SPY 수익률을 예측하지 못했습니다 (순위상관 ${v.rho_3m}).`;
+      $("validationText").textContent = head +
+        ` 매매 신호가 아니라 지금 지표들이 어떤 상태인지 요약한 것입니다.` +
+        ` 참고로 '점수 15 이상일 때만 보유'는 연 ${pct(v.score_on.cagr)}·최대낙폭 ${pct(v.score_on.mdd)}, 그냥 보유는 연 ${pct(v.bh.cagr)}·최대낙폭 ${pct(v.bh.mdd)}였고, 낙폭 감소는 대부분 2008년 구간에서 나왔습니다.`;
+      $("validationLink").href = v.report_url;
+      $("validationCard").hidden = false;
+    } catch (_) {}
+  }
+
   async function load() {
     $("refreshBtn").disabled = true;
     try {
@@ -233,4 +250,5 @@
   }
 
   load();
+  loadValidation();
 })();

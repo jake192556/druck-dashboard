@@ -116,3 +116,7 @@ details.pillar .ind-list { padding: 4px 16px 10px; }
   border-radius: 12px; padding: 10px 12px; font-size: 13px; margin-bottom: 12px; }
 .banner.err { background: rgba(239, 93, 93, .12); color: var(--bad); border-color: rgba(239, 93, 93, .35); }
 .disclaimer { font-size: 11.5px; color: var(--muted); text-align: center; padding: 8px 12px 24px; }
+
+.validation { border-color: rgba(217, 164, 65, .35); }
+.small-text { font-size: 13.5px; margin: 0 0 8px; color: var(--text); }
+.link { font-size: 13px; color: var(--accent); text-decoration: none; }

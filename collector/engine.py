@@ -200,9 +200,11 @@ def _credit(fred, px, asof) -> list[Indicator]:
         ch = cur - prev
         last5 = hy[hy.index >= hy.index[-1] - pd.Timedelta(days=365 * 5)]
         pctile = float((last5 < cur).mean() * 100)
+        # FRED는 ICE 라이선스 변경으로 이 지표를 최근 약 3년치만 제공한다. 실제 기간으로 표기.
+        span_years = max(1, round((last5.index[-1] - last5.index[0]).days / 365.25))
         out.append(Indicator(
             "hy_spread", "credit", "하이일드 신용 스프레드", cur, "%",
-            ch, f"3개월 {_fmt_signed(ch * 100, 0, 'bp')} · 5년 백분위 {pctile:.0f}% (낮을수록 양호)",
+            ch, f"3개월 {_fmt_signed(ch * 100, 0, 'bp')} · 최근 {span_years}년 백분위 {pctile:.0f}% (낮을수록 양호)",
             _sig(ch, -0.25, 0.50, higher_is_good=False),
             "신용시장 위험선호 개선" if ch <= -0.25 else
             ("신용 스트레스 확대 — 주식보다 먼저 경고하는 경우 많음" if ch >= 0.5 else "신용시장 안정"),
@@ -364,11 +366,12 @@ def _korea(px) -> list[Indicator]:
 
 # ---------------------------------------------------------------- scoring
 REGIMES = [
-    (40, "strong_on", "강한 Risk-on", "유동성과 시장 신호가 같은 방향. 확신이 있는 아이디어에 집중 투자할 수 있는 구간."),
-    (15, "on", "Risk-on", "우호적 환경. 주도 업종 중심으로 비중 유지·확대."),
-    (-15, "neutral", "중립", "신호가 엇갈림. 포지션을 줄이고 확인을 기다리는 구간."),
-    (-40, "off", "Risk-off", "역풍이 우세. 현금 비중을 늘리고 약한 포지션부터 정리."),
-    (-999, "strong_off", "강한 Risk-off", "유동성·신용·시장 모두 경고. 자본 보존이 최우선."),
+    # 상태 설명만 한다. 2007~2026 백테스트에서 이 점수는 이후 수익률을 예측하지 못했다 (backtest/REPORT.md).
+    (40, "strong_on", "강한 Risk-on", "유동성·신용·시장 지표가 대체로 우호적인 상태."),
+    (15, "on", "Risk-on", "우호적인 지표가 더 많은 상태."),
+    (-15, "neutral", "중립", "지표가 엇갈리는 상태."),
+    (-40, "off", "Risk-off", "비우호적인 지표가 더 많은 상태."),
+    (-999, "strong_off", "강한 Risk-off", "유동성·신용·시장 지표가 대체로 비우호적인 상태."),
 ]
 
 
@@ -444,13 +447,13 @@ def _brief(total, pillars, korea) -> dict:
     if liq is None or mkt is None:
         stance = "데이터가 부족해 판단을 보류합니다."
     elif liq > 0 and mkt > 0:
-        stance = "유동성이 받쳐주고 시장도 확인해 주는 '확신 구간'. 가장 강한 아이디어에 크게 베팅할 수 있는 환경입니다."
+        stance = "유동성과 시장 내부 지표가 함께 우호적인 상태입니다."
     elif liq > 0 and mkt <= 0:
-        stance = "유동성은 우호적인데 시장이 아직 확인해 주지 않습니다. 시장 신호를 존중해 비중 확대는 확인 후로 미룹니다."
+        stance = "유동성은 우호적이지만 시장 내부 지표는 아직 따라오지 않는 상태입니다."
     elif liq <= 0 and mkt > 0:
-        stance = "시장은 강하지만 유동성은 역풍입니다. 추세는 따라가되 손절 기준을 엄격히 하고 레버리지는 피합니다."
+        stance = "시장 내부 지표는 강하지만 유동성은 역풍인 상태입니다."
     else:
-        stance = "유동성과 시장이 모두 약합니다. 자본 보존이 우선이고, 공격은 유동성이 돌아선 뒤에 합니다."
+        stance = "유동성과 시장 내부 지표가 함께 약한 상태입니다."
 
     weight = {p["id"]: p["weight"] for p in pillars}
     flat = [(i, weight[p["id"]]) for p in pillars for i in p["indicators"] if not i["info"]]
