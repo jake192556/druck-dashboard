@@ -32,6 +32,20 @@
       </div>
     </section>
 
+    <section class="card" id="stressCard" hidden>
+      <h2>시장 스트레스 (공포지수) <span id="stressZone" class="pill"></span></h2>
+      <div class="stress-head">
+        <div id="stressScore" class="stress-score">–</div>
+        <div class="stress-meta" id="stressMeta"></div>
+      </div>
+      <div class="stress-bar"><span class="z z1"></span><span class="z z2"></span><span class="z z3"></span><span class="z z4"></span><i id="stressMarker"></i></div>
+      <div class="stress-scale"><span style="left:0">0</span><span style="left:40%">40</span><span style="left:60%">60</span><span style="left:80%">80</span><span style="left:100%">100</span></div>
+      <ul id="stressComponents" class="ind-list"></ul>
+      <h2 class="mt">2년 추이</h2>
+      <div id="stressChart" class="chart"></div>
+      <div class="context" id="stressContext"></div>
+    </section>
+
     <section class="card validation" id="validationCard" hidden>
       <h2>이 점수의 한계</h2>
       <p id="validationText" class="small-text"></p>

@@ -71,6 +71,63 @@
     dateTicks(s, pts, x, H);
   }
 
+  function stressChart(el, pts) {
+    el.innerHTML = "";
+    if (!pts || pts.length < 2) { el.textContent = "데이터 없음"; return; }
+    const W = 340, H = 130, P = 10;
+    const s = svg("svg", { viewBox: `0 0 ${W} ${H}` }, el);
+    const x = (i) => 24 + (W - 32) * (i / (pts.length - 1));
+    const y = (v) => P + (H - 14 - 2 * P) * (1 - v / 100);
+    [[100, 80, "rgba(239,93,93,.12)"], [80, 60, "rgba(239,140,93,.09)"], [60, 40, "rgba(217,164,65,.07)"], [40, 0, "rgba(63,182,139,.06)"]].forEach(([a, b, c]) =>
+      svg("rect", { x: 24, y: y(a), width: W - 32, height: y(b) - y(a), fill: c }, s));
+    [0, 40, 60, 80, 100].forEach((v) => {
+      const t = svg("text", { x: 20, y: y(v) + 3, "text-anchor": "end", fill: css("--muted"), "font-size": 9 }, s);
+      t.textContent = v;
+    });
+    const d = pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(p[1]).toFixed(1)}`).join("");
+    svg("path", { d, fill: "none", stroke: css("--text"), "stroke-width": 1.8, opacity: 0.9 }, s);
+    svg("circle", { cx: x(pts.length - 1), cy: y(pts[pts.length - 1][1]), r: 3.5, fill: css("--bad") }, s);
+    dateTicks(s, pts, x, H);
+  }
+
+  function fmtStress(c) {
+    switch (c.id) {
+      case "spy_dd": return `−${(c.value * 100).toFixed(1)}%`;
+      case "vix_term": return c.value.toFixed(2);
+      case "baa10y": return `${c.value.toFixed(2)}%p`;
+      case "vix": return c.value.toFixed(1);
+      default: return c.value.toFixed(2);
+    }
+  }
+
+  function renderStress(st, ctx) {
+    if (!st) { $("stressCard").hidden = true; return; }
+    const colorOf = (v) => (v >= 80 ? css("--bad") : v >= 60 ? "#ef8c5d" : v >= 40 ? css("--neutral") : css("--good"));
+    $("stressScore").textContent = st.score;
+    $("stressScore").style.color = colorOf(st.score);
+    $("stressZone").textContent = st.zone.label;
+    $("stressZone").className = `pill ${st.zone.key}`;
+    const chg = st.change_4w == null ? "–" : (st.change_4w > 0 ? "+" : "") + st.change_4w;
+    $("stressMeta").textContent = `4주 변화 ${chg} · 최근 8주 최고 ${st.peak_8w}`;
+    $("stressMarker").style.left = `${Math.max(0, Math.min(100, st.score))}%`;
+    $("stressComponents").innerHTML = st.components.map((c) => `<li>
+      <div class="ind-head"><span class="ind-name">${esc(c.name)}</span><span class="ind-val">${esc(fmtStress(c))}</span></div>
+      <div class="ind-note">과거 대비 ${c.percentile}% 위치</div>
+      <div class="pbar"><span style="width:${c.percentile}%;background:${colorOf(c.percentile)}"></span></div></li>`).join("");
+    stressChart($("stressChart"), st.history);
+    let html = "점수 = 지표 6개가 각각 과거 전체 기록 중 어디쯤인지(백분위)의 평균입니다. 높을수록 시장이 불안합니다.";
+    if (ctx) {
+      const e1 = ctx.zones_train["극단"], e2 = ctx.zones_test["극단"];
+      const f = (z) => z && z.weeks ? `6개월 뒤 SPY 평균 ${z.mean_6m > 0 ? "+" : ""}${z.mean_6m}%, 3개월 안 −10% 하락 ${z.dd10_rate}% (${z.weeks}주)` : "표본 없음";
+      html += `<br><br><b>과거 '극단'(80 이상) 구간 이후</b><br>· ${ctx.train[0].slice(0, 4)}~${ctx.train[1].slice(0, 4)}: ${f(e1)}<br>· ${ctx.test_start.slice(0, 4)}~${ctx.last.slice(0, 4)}: ${f(e2)}` +
+        `<br><br>스트레스가 높을 때 이후 방향은 시기마다 반대였습니다. 매수·매도 신호가 아니라 지금 시장이 얼마나 불안한지 보여주는 지표로 보세요.`;
+      if (!ctx.signal_shown && ctx.signal_note) html += ` 공포 후 반전 신호도 검증했지만 ${esc(ctx.signal_note)}`;
+      html += ` <a class="link" href="${ctx.report_url}" target="_blank" rel="noopener">검증 보고서 →</a>`;
+    }
+    $("stressContext").innerHTML = html;
+    $("stressCard").hidden = false;
+  }
+
   function dualChart(el, pts) {
     el.innerHTML = "";
     if (!pts || pts.length < 2) { el.textContent = "데이터 없음"; return; }
@@ -179,6 +236,7 @@
     dualChart($("liqChart"), d.charts?.liquidity);
     rsChart($("rsChart"), d.charts?.relative);
     pillars($("pillars"), d.pillars);
+    renderStress(d.stress, stressCtx);
 
     const ks = d.korea?.score;
     $("koreaScore").textContent = signed(ks);
@@ -191,6 +249,14 @@
     b.className = "banner" + (err ? " err" : "");
     b.textContent = text;
     $("app").prepend(b);
+  }
+
+  let stressCtx = null;
+  async function loadStressContext() {
+    try {
+      const r = await fetch(`data/stress_context.json?t=${Date.now()}`, { cache: "no-store" });
+      if (r.ok) stressCtx = await r.json();
+    } catch (_) {}
   }
 
   async function loadValidation() {
@@ -249,6 +315,6 @@
     window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
   }
 
-  load();
+  loadStressContext().finally(load);
   loadValidation();
 })();

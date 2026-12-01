@@ -243,7 +243,31 @@ def main():
 
     (OUT / "stress_study.json").write_text(json.dumps(res, ensure_ascii=False, indent=1, default=str), "utf-8")
     (OUT / "STRESS_STUDY.md").write_text(report(res), "utf-8")
+    write_context(res)
     print((OUT / "STRESS_STUDY.md").read_text("utf-8"))
+
+
+def write_context(res: dict) -> None:
+    """앱 화면용: 구간별 과거 결과(학습/검증)와 판정."""
+    if res["meta"]["sample"]:
+        return
+    pick = lambda rows: {r["bucket"].split()[0]: {k: r[k] for k in ("weeks", "mean_6m", "hit_6m", "dd10_rate")} for r in rows}
+    t = res.get("h3_test", {})
+    ctx = {
+        "train": res["meta"]["train"], "test_start": res["meta"]["test_start"], "last": res["meta"]["last"],
+        "zones_train": pick(res["zones_train"]), "zones_test": pick(res["zones_test"]),
+        "all_train": res["all_train"], "all_test": res["all_test"],
+        "h1_train": res["h1_train"], "h1_test": res["h1_test"],
+        "gauge_passed": res["gauge_passed"],
+        # 사전 기준은 통과했어도, 학습 기간 초과수익이 음수면 신호로 쓰지 않는다 (아래 이유 표시)
+        "signal_shown": bool(res["signal_passed"] and (res.get("h3_chosen") or {}).get("excess_6m", -1) > 0),
+        "signal_note": None if not res.get("h3_chosen") else
+            f"'{res['h3_chosen']['label']}' 규칙은 학습 기간 {res['h3_chosen']['excess_6m']:+}%p, "
+            f"검증 기간 {(t.get('mean_6m') or 0) - (res.get('h3_test_baseline', {}).get('mean_6m') or 0):+.2f}%p로 "
+            "신호로 쓸 근거가 부족합니다.",
+        "report_url": "https://github.com/jake192556/druck-dashboard/blob/main/backtest/STRESS_STUDY.md",
+    }
+    (ROOT / "docs" / "data" / "stress_context.json").write_text(json.dumps(ctx, ensure_ascii=False, indent=1), "utf-8")
 
 
 def _f(v, s=""):

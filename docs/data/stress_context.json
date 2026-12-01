@@ -1,0 +1,90 @@
+{
+ "train": [
+  "1999-01-01",
+  "2018-12-31"
+ ],
+ "test_start": "2019-01-01",
+ "last": "2026-11-30",
+ "zones_train": {
+  "낮음": {
+   "weeks": 364,
+   "mean_6m": 5.39,
+   "hit_6m": 85.7,
+   "dd10_rate": 1.1
+  },
+  "보통": {
+   "weeks": 207,
+   "mean_6m": 5.7,
+   "hit_6m": 79.2,
+   "dd10_rate": 12.6
+  },
+  "높음": {
+   "weeks": 164,
+   "mean_6m": 2.54,
+   "hit_6m": 65.9,
+   "dd10_rate": 22.0
+  },
+  "극단": {
+   "weeks": 282,
+   "mean_6m": 0.46,
+   "hit_6m": 49.6,
+   "dd10_rate": 33.7
+  }
+ },
+ "zones_test": {
+  "낮음": {
+   "weeks": 190,
+   "mean_6m": 5.77,
+   "hit_6m": 78.3,
+   "dd10_rate": 10.5
+  },
+  "보통": {
+   "weeks": 122,
+   "mean_6m": 8.54,
+   "hit_6m": 81.5,
+   "dd10_rate": 13.9
+  },
+  "높음": {
+   "weeks": 72,
+   "mean_6m": 10.38,
+   "hit_6m": 79.2,
+   "dd10_rate": 15.3
+  },
+  "극단": {
+   "weeks": 16,
+   "mean_6m": 24.4,
+   "hit_6m": 100.0,
+   "dd10_rate": 6.2
+  }
+ },
+ "all_train": {
+  "weeks": 1017,
+  "mean_3m": 1.82,
+  "mean_6m": 3.63,
+  "hit_6m": 71.2,
+  "worst3m_mean": -5.25,
+  "dd10_rate": 15.8
+ },
+ "all_test": {
+  "weeks": 400,
+  "mean_3m": 4.01,
+  "mean_6m": 8.25,
+  "hit_6m": 80.4,
+  "worst3m_mean": -4.81,
+  "dd10_rate": 12.2
+ },
+ "h1_train": {
+  "rho": -0.153,
+  "n": 40,
+  "t": -0.96
+ },
+ "h1_test": {
+  "rho": 0.136,
+  "n": 15,
+  "t": 0.49
+ },
+ "gauge_passed": true,
+ "signal_shown": false,
+ "signal_note": "'스트레스 ≥70 + 스트레스 4주 −10점 이상 하락' 규칙은 학습 기간 -1.16%p, 검증 기간 +0.55%p로 신호로 쓸 근거가 부족합니다.",
+ "report_url": "https://github.com/jake192556/druck-dashboard/blob/main/backtest/STRESS_STUDY.md"
+}

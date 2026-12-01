@@ -27,6 +27,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import engine  # noqa: E402
+import stress  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "docs" / "data"
@@ -167,6 +168,18 @@ def load_real():
     return fred, px, failed + missing
 
 
+def load_stress_real():
+    """스트레스 게이지 입력: 백분위 계산에 긴 이력이 필요해 따로 받는다."""
+    fred = {}
+    for sid in stress.STRESS_FRED_LAGS:
+        try:
+            fred[sid] = fetch_fred(sid, start="1986-01-01")
+        except Exception as e:  # noqa: BLE001
+            print(f"  스트레스 FRED {sid} 건너뜀: {e}", flush=True)
+    px = fetch_prices(stress.STRESS_PX, budget_end=time.time() + 120, period="max")
+    return fred, px
+
+
 # ---------------------------------------------------------------- sample
 def load_sample(seed=7):
     """네트워크 없이 UI·엔진을 시험하기 위한 가짜 데이터."""
@@ -204,6 +217,12 @@ def load_sample(seed=7):
         "^KS11": walk(2600, 0.011, 0.0003), "^KQ11": walk(850, 0.013, 0.0001),
         "KRW=X": walk(1350, 0.004), "EWY": walk(65, 0.013, 0.0003), "EEM": walk(42, 0.010, 0.0001),
     }, index=days)
+    vix = walk(18, 0.05).clip(9, 80)
+    px["^VIX"] = vix
+    px["^VIX3M"] = vix * rng.uniform(0.9, 1.15, n)
+    fred["BAA10Y"] = level(2.0, 0.02).clip(1, 6)
+    fred["STLFSI4"] = pd.Series(np.cumsum(rng.normal(0, 0.1, len(wk))), index=wk)
+    fred["NFCI"] = pd.Series(np.cumsum(rng.normal(0, 0.05, len(wk))) - 0.4, index=wk)
     return fred, px, []
 
 
@@ -227,6 +246,10 @@ def send_telegram(result: dict, prev: dict | None) -> None:
     if b.get("leadership"):
         lines += ["", b["leadership"]]
     lines.append(f"🇰🇷 {b['korea']}")
+    st = result.get("stress")
+    if st:
+        lines.append(f"😨 시장 스트레스 {st['score']} ({st['zone']['label']}, 4주 {st['change_4w']:+d})" if st.get("change_4w") is not None
+                     else f"😨 시장 스트레스 {st['score']} ({st['zone']['label']})")
     if os.getenv("DASHBOARD_URL"):
         lines += ["", os.getenv("DASHBOARD_URL")]
     try:
@@ -244,6 +267,14 @@ def main():
     fred, px, missing = load_sample() if sample else load_real()
 
     result = engine.evaluate(fred, px)
+    try:
+        sf, sp = (fred, px) if sample else load_stress_real()
+        result["stress"] = stress.current(sf, sp)
+        if result["stress"]:
+            print(f"  스트레스 {result['stress']['score']} ({result['stress']['zone']['label']})", flush=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"  스트레스 계산 실패: {e}", flush=True)
+        result["stress"] = None
     result["generated_at"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
     result["sample"] = sample
     result["missing"] = missing

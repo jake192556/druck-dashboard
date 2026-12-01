@@ -1,5 +1,5 @@
 // 앱 화면은 캐시 우선, 데이터(latest.json)는 네트워크 우선.
-const VERSION = "lc-v2";
+const VERSION = "lc-v3";
 const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {

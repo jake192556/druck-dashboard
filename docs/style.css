@@ -120,3 +120,27 @@ details.pillar .ind-list { padding: 4px 16px 10px; }
 .validation { border-color: rgba(217, 164, 65, .35); }
 .small-text { font-size: 13.5px; margin: 0 0 8px; color: var(--text); }
 .link { font-size: 13px; color: var(--accent); text-decoration: none; }
+
+.stress-head { display: flex; align-items: baseline; gap: 12px; margin: 2px 0 10px; }
+.stress-score { font-size: 34px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.stress-meta { font-size: 13px; color: var(--muted); }
+.stress-bar { position: relative; display: flex; height: 10px; border-radius: 6px; overflow: hidden; }
+.stress-bar .z { display: block; height: 100%; }
+.stress-bar .z1 { width: 40%; background: rgba(63, 182, 139, .55); }
+.stress-bar .z2 { width: 20%; background: rgba(217, 164, 65, .45); }
+.stress-bar .z3 { width: 20%; background: rgba(239, 140, 93, .6); }
+.stress-bar .z4 { width: 20%; background: rgba(239, 93, 93, .75); }
+.stress-bar i { position: absolute; top: -3px; width: 3px; height: 16px; background: var(--text); border-radius: 2px; transform: translateX(-1px); }
+.stress-scale { position: relative; height: 14px; font-size: 10.5px; color: var(--muted); margin: 4px 0 8px; }
+.stress-scale span { position: absolute; transform: translateX(-50%); }
+.stress-scale span:first-child { transform: none; }
+.stress-scale span:last-child { transform: translateX(-100%); }
+.pbar { height: 5px; background: #1f242d; border-radius: 3px; margin-top: 5px; overflow: hidden; }
+.pbar span { display: block; height: 100%; border-radius: 3px; }
+.mt { margin-top: 14px; }
+.context { font-size: 13px; color: var(--muted); background: #12161c; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-top: 10px; line-height: 1.55; }
+.context b { color: var(--text); font-weight: 600; }
+.pill.extreme { background: rgba(239, 93, 93, .18); color: var(--bad); }
+.pill.high { background: rgba(239, 140, 93, .18); color: #ef8c5d; }
+.pill.normal { background: rgba(217, 164, 65, .15); color: var(--neutral); }
+.pill.low { background: rgba(63, 182, 139, .15); color: var(--good); }
