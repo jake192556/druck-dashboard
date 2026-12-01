@@ -1,15 +1,15 @@
 {
  "period": "2007-07 ~ 2026-11",
- "weeks": 1012,
+ "weeks": 1013,
  "rho_3m": 0.004,
  "t_3m": 0.04,
  "predictive": false,
  "bh": {
-  "cagr": 10.47,
+  "cagr": 10.39,
   "mdd": -54.8
  },
  "score_on": {
-  "cagr": 8.56,
+  "cagr": 8.55,
   "mdd": -23.0
  },
  "report_url": "https://github.com/jake192556/druck-dashboard/blob/main/backtest/REPORT.md",
