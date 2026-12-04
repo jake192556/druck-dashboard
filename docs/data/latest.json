@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-03",
- "score": -7,
+ "score": -10,
  "regime": {
   "key": "neutral",
   "label": "중립",
@@ -135,7 +135,7 @@
    "id": "internals",
    "name": "시장 내부 신호",
    "weight": 0.25,
-   "score": 12,
+   "score": 0,
    "indicators": [
     {
      "id": "rs_KRE",
@@ -227,10 +227,10 @@
      "name": "구리/금 비율",
      "value": null,
      "unit": "",
-     "change": 3.189,
-     "change_label": "3개월 상대 +3.2%p",
-     "signal": 1,
-     "note": "실물경기 기대 상승",
+     "change": 2.358,
+     "change_label": "3개월 상대 +2.4%p",
+     "signal": 0,
+     "note": "중립",
      "info": false
     }
    ]
@@ -281,16 +281,16 @@
   }
  ],
  "korea": {
-  "score": -25,
+  "score": -50,
   "indicators": [
    {
     "id": "trend_^KS11",
     "pillar": "korea",
     "name": "코스피 추세",
-    "value": 5434.33,
+    "value": 5241.55,
     "unit": "",
-    "change": -16.649,
-    "change_label": "200일선 대비 -16.6%",
+    "change": -19.594,
+    "change_label": "200일선 대비 -19.6%",
     "signal": 0,
     "note": "추세 전환 구간",
     "info": false
@@ -299,10 +299,10 @@
     "id": "trend_^KQ11",
     "pillar": "korea",
     "name": "코스닥 추세",
-    "value": 731.83,
+    "value": 711.39,
     "unit": "",
-    "change": -21.332,
-    "change_label": "200일선 대비 -21.3%",
+    "change": -23.52,
+    "change_label": "200일선 대비 -23.5%",
     "signal": -1,
     "note": "200일선 아래 + 200일선 하락 — 하락 추세",
     "info": false
@@ -311,12 +311,12 @@
     "id": "usdkrw",
     "pillar": "korea",
     "name": "원/달러 환율",
-    "value": 1316.24,
+    "value": 1322.51,
     "unit": "원",
-    "change": -2.034,
-    "change_label": "3개월 -2.0%",
-    "signal": 1,
-    "note": "원화 강세 — 외국인 자금 유입에 우호",
+    "change": -1.567,
+    "change_label": "3개월 -1.6%",
+    "signal": 0,
+    "note": "환율 안정",
     "info": false
    },
    {
@@ -334,10 +334,10 @@
   ]
  },
  "brief": {
-  "headline": "종합 -7점 · 중립",
+  "headline": "종합 -10점 · 중립",
   "stance": "시장 내부 지표는 강하지만 유동성은 역풍인 상태입니다.",
   "leadership": "주도: 주택건설, 운송 / 부진: 반도체",
-  "korea": "한국 시장 신호 엇갈림",
+  "korea": "한국 시장 신호 약함 — 환율과 외국인 흐름 확인 필요",
   "supports": [
    "M2 통화량 (전년비): YoY +5.9% — 통화량 빠르게 증가",
    "운송 (IYT) vs S&P500: 3개월 상대 +5.4%p — 시장보다 강함",
@@ -822,7 +822,7 @@
    ]
   ]
  },
- "generated_at": "2026-12-04T03:19+00:00",
+ "generated_at": "2026-12-04T10:48+00:00",
  "sample": false,
  "missing": [],
  "charts": {
@@ -1241,7 +1241,7 @@
    ],
    [
     "2026-12-04",
-    -7
+    -10
    ]
   ],
   "liquidity": [
@@ -1548,7 +1548,7 @@
    [
     "2025-02-12",
     5917.7,
-    591.74
+    591.73
    ],
    [
     "2025-02-19",
@@ -1558,7 +1558,7 @@
    [
     "2025-02-26",
     5958.9,
-    583.08
+    583.09
    ],
    [
     "2025-03-05",
