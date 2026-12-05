@@ -227,8 +227,8 @@
      "name": "구리/금 비율",
      "value": null,
      "unit": "",
-     "change": 1.216,
-     "change_label": "3개월 상대 +1.2%p",
+     "change": 0.041,
+     "change_label": "3개월 상대 +0.0%p",
      "signal": 0,
      "note": "중립",
      "info": false
@@ -822,7 +822,7 @@
    ]
   ]
  },
- "generated_at": "2026-12-05T04:45+00:00",
+ "generated_at": "2026-12-05T10:53+00:00",
  "sample": false,
  "missing": [],
  "charts": {
