@@ -287,10 +287,10 @@
     "id": "trend_^KS11",
     "pillar": "korea",
     "name": "코스피 추세",
-    "value": 5254.01,
+    "value": 5260.88,
     "unit": "",
-    "change": -19.38,
-    "change_label": "200일선 대비 -19.4%",
+    "change": -19.275,
+    "change_label": "200일선 대비 -19.3%",
     "signal": -1,
     "note": "200일선 아래 + 200일선 하락 — 하락 추세",
     "info": false
@@ -299,10 +299,10 @@
     "id": "trend_^KQ11",
     "pillar": "korea",
     "name": "코스닥 추세",
-    "value": 724.1,
+    "value": 724.63,
     "unit": "",
-    "change": -21.651,
-    "change_label": "200일선 대비 -21.7%",
+    "change": -21.594,
+    "change_label": "200일선 대비 -21.6%",
     "signal": -1,
     "note": "200일선 아래 + 200일선 하락 — 하락 추세",
     "info": false
@@ -311,10 +311,10 @@
     "id": "usdkrw",
     "pillar": "korea",
     "name": "원/달러 환율",
-    "value": 1318.92,
+    "value": 1319.95,
     "unit": "원",
-    "change": -2.17,
-    "change_label": "3개월 -2.2%",
+    "change": -2.093,
+    "change_label": "3개월 -2.1%",
     "signal": 1,
     "note": "원화 강세 — 외국인 자금 유입에 우호",
     "info": false
@@ -822,7 +822,7 @@
    ]
   ]
  },
- "generated_at": "2026-12-09T06:06+00:00",
+ "generated_at": "2026-12-09T08:00+00:00",
  "sample": false,
  "missing": [],
  "charts": {
@@ -1258,7 +1258,7 @@
    [
     "2024-01-03",
     6202.7,
-    453.93
+    453.94
    ],
    [
     "2024-01-10",
@@ -1558,7 +1558,7 @@
    [
     "2025-02-26",
     5958.9,
-    583.09
+    583.08
    ],
    [
     "2025-03-05",
