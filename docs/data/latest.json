@@ -311,10 +311,10 @@
     "id": "usdkrw",
     "pillar": "korea",
     "name": "원/달러 환율",
-    "value": 1320.48,
+    "value": 1321.67,
     "unit": "원",
-    "change": -1.797,
-    "change_label": "3개월 -1.8%",
+    "change": -1.708,
+    "change_label": "3개월 -1.7%",
     "signal": 0,
     "note": "환율 안정",
     "info": false
@@ -822,7 +822,7 @@
    ]
   ]
  },
- "generated_at": "2026-12-10T09:57+00:00",
+ "generated_at": "2026-12-10T11:36+00:00",
  "sample": false,
  "missing": [],
  "charts": {
