@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-16",
- "score": -9,
+ "score": -12,
  "regime": {
   "key": "neutral",
   "label": "중립",
@@ -135,7 +135,7 @@
    "id": "internals",
    "name": "시장 내부 신호",
    "weight": 0.25,
-   "score": 0,
+   "score": -12,
    "indicators": [
     {
      "id": "rs_KRE",
@@ -227,10 +227,10 @@
      "name": "구리/금 비율",
      "value": null,
      "unit": "",
-     "change": -1.825,
-     "change_label": "3개월 상대 -1.8%p",
-     "signal": 0,
-     "note": "중립",
+     "change": -3.415,
+     "change_label": "3개월 상대 -3.4%p",
+     "signal": -1,
+     "note": "성장 둔화·안전선호",
      "info": false
     }
    ]
@@ -287,10 +287,10 @@
     "id": "trend_^KS11",
     "pillar": "korea",
     "name": "코스피 추세",
-    "value": 5127.54,
+    "value": 5153.66,
     "unit": "",
-    "change": -21.069,
-    "change_label": "200일선 대비 -21.1%",
+    "change": -20.668,
+    "change_label": "200일선 대비 -20.7%",
     "signal": -1,
     "note": "200일선 아래 + 200일선 하락 — 하락 추세",
     "info": false
@@ -299,10 +299,10 @@
     "id": "trend_^KQ11",
     "pillar": "korea",
     "name": "코스닥 추세",
-    "value": 738.45,
+    "value": 743.46,
     "unit": "",
-    "change": -18.996,
-    "change_label": "200일선 대비 -19.0%",
+    "change": -18.448,
+    "change_label": "200일선 대비 -18.4%",
     "signal": -1,
     "note": "200일선 아래 + 200일선 하락 — 하락 추세",
     "info": false
@@ -311,10 +311,10 @@
     "id": "usdkrw",
     "pillar": "korea",
     "name": "원/달러 환율",
-    "value": 1349.78,
+    "value": 1345.52,
     "unit": "원",
-    "change": -2.533,
-    "change_label": "3개월 -2.5%",
+    "change": -2.841,
+    "change_label": "3개월 -2.8%",
     "signal": 1,
     "note": "원화 강세 — 외국인 자금 유입에 우호",
     "info": false
@@ -334,7 +334,7 @@
   ]
  },
  "brief": {
-  "headline": "종합 -9점 · 중립",
+  "headline": "종합 -12점 · 중립",
   "stance": "시장 내부 지표는 강하지만 유동성은 역풍인 상태입니다.",
   "leadership": "주도: 소매, 주택건설 / 부진: 반도체",
   "korea": "한국 시장 신호 약함 — 환율과 외국인 흐름 확인 필요",
@@ -822,7 +822,7 @@
    ]
   ]
  },
- "generated_at": "2026-12-17T03:34+00:00",
+ "generated_at": "2026-12-17T08:35+00:00",
  "sample": false,
  "missing": [],
  "charts": {
@@ -1253,7 +1253,7 @@
    [
     "2024-01-03",
     6202.7,
-    453.93
+    453.94
    ],
    [
     "2024-01-10",
@@ -1543,7 +1543,7 @@
    [
     "2025-02-12",
     5917.7,
-    591.74
+    591.73
    ],
    [
     "2025-02-19",
