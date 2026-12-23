@@ -27,6 +27,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import engine  # noqa: E402
+import outlook  # noqa: E402
 import stress  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -180,6 +181,21 @@ def load_stress_real():
     return fred, px
 
 
+def load_outlook_real(budget: int = 120):
+    """참고 카드 입력. 실패해도 점수·저장에는 영향이 없다."""
+    t0, fred = time.time(), {}
+    for sid in outlook.OUTLOOK_FRED:
+        if time.time() - t0 > budget:
+            print(f"  참고지표 시간 예산 소진 → {sid} 생략", flush=True)
+            continue
+        try:
+            fred[sid] = fetch_fred(sid, start=outlook.OUTLOOK_START)
+            print(f"  참고지표 {sid}: 최근 {fred[sid].index[-1].date()} = {fred[sid].iloc[-1]}", flush=True)
+        except Exception as e:  # noqa: BLE001
+            print(f"  참고지표 {sid} 건너뜀: {e}", flush=True)
+    return fred
+
+
 # ---------------------------------------------------------------- sample
 def load_sample(seed=7):
     """네트워크 없이 UI·엔진을 시험하기 위한 가짜 데이터."""
@@ -222,6 +238,12 @@ def load_sample(seed=7):
     px["^VIX3M"] = vix * rng.uniform(0.9, 1.15, n)
     fred["BAA10Y"] = level(2.0, 0.02).clip(1, 6)
     fred["STLFSI4"] = pd.Series(np.cumsum(rng.normal(0, 0.1, len(wk))), index=wk)
+    fred["DGS2"] = level(3.9, 0.02)
+    fred["ICSA"] = pd.Series(225_000 + rng.normal(0, 8_000, len(wk)), index=wk)
+    fred["T5YIFR"] = level(2.3, 0.01)
+    fred["WRESBAL"] = pd.Series(np.linspace(3.3e6, 3.0e6, len(wk)), index=wk)
+    fred["IORB"] = fred["DFF"] + 0.07
+    fred["SOFR"] = fred["IORB"] + rng.normal(0, 0.04, n)
     fred["NFCI"] = pd.Series(np.cumsum(rng.normal(0, 0.05, len(wk))) - 0.4, index=wk)
     return fred, px, []
 
@@ -275,6 +297,11 @@ def main():
     except Exception as e:  # noqa: BLE001
         print(f"  스트레스 계산 실패: {e}", flush=True)
         result["stress"] = None
+    try:  # 참고 카드: 점수와 무관
+        result["outlook"] = outlook.current(fred if sample else load_outlook_real())
+    except Exception as e:  # noqa: BLE001
+        print(f"  참고지표 실패: {e}", flush=True)
+        result["outlook"] = None
     result["generated_at"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
     result["sample"] = sample
     result["missing"] = missing

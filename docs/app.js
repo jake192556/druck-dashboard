@@ -128,6 +128,17 @@
     $("stressCard").hidden = false;
   }
 
+  // 참고 카드: 우호/비우호 색을 쓰지 않고 상태만 적는다
+  function renderOutlook(o) {
+    const items = o?.items || [];
+    $("outlookCard").hidden = !items.length;
+    $("outlookList").innerHTML = items.map((i) => `<li>
+      <div class="ind-head"><span class="ind-name">${esc(i.name)}</span><span class="ind-val">${esc(fmtVal(i))}</span></div>
+      <div class="ind-change">${esc(i.change_label)} <span class="muted small">· ${esc(i.date.slice(5).replace("-", "/"))} 기준</span></div>
+      <div class="ind-note">${esc(i.note)}</div></li>`).join("");
+    $("outlookMissing").textContent = o?.missing?.length ? `받지 못한 항목: ${o.missing.join(", ")}` : "";
+  }
+
   function dualChart(el, pts) {
     el.innerHTML = "";
     if (!pts || pts.length < 2) { el.textContent = "데이터 없음"; return; }
@@ -237,6 +248,7 @@
     rsChart($("rsChart"), d.charts?.relative);
     pillars($("pillars"), d.pillars);
     renderStress(d.stress, stressCtx);
+    renderOutlook(d.outlook);
 
     const ks = d.korea?.score;
     $("koreaScore").textContent = signed(ks);
