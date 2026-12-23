@@ -128,6 +128,35 @@
     $("stressCard").hidden = false;
   }
 
+  // 한눈에 보기: 축마다 막대 하나. 가운데가 중립, 흐린 세로선이 4주 전 위치.
+  function renderSummary(d) {
+    const s = d.summary;
+    $("decideCard").hidden = !s;
+    if (!s) {  // 예전 데이터(오프라인 저장본 등)
+      $("sumHead").textContent = d.regime.label;
+      $("sumSub").textContent = d.regime.desc;
+      $("axes").innerHTML = $("axNote").textContent = "";
+      return;
+    }
+    $("sumHead").textContent = s.headline;
+    $("sumSub").textContent = s.sub;
+    const word = { good: "순풍", bad: "역풍", neutral: "중립", na: "–" };
+    const clamp = (v) => Math.max(-100, Math.min(100, v));
+    $("axes").innerHTML = s.axes.map((a) => {
+      const cls = a.state === "na" ? "neutral" : a.state;
+      const v = a.pos == null ? 0 : clamp(a.pos), w = Math.max(Math.abs(v) / 2, 1.5);
+      const left = v >= 0 ? 50 : 50 - w;
+      const lab = a.id === "stress" ? { good: "안정", bad: "불안", neutral: "보통", na: "–" }[a.state] : word[a.state];
+      const old = a.prev == null ? "" : `<i style="left:${50 + clamp(a.prev) / 2}%"></i>`;
+      return `<div class="ax"><div class="ax-head"><b>${esc(a.name)}</b><span class="ax-state t-${cls}">${lab}</span></div>
+        <div class="ax-track"><span class="mid"></span><span class="ax-bar b-${cls}" style="left:${left}%;width:${w}%"></span>${old}</div>
+        <div class="ax-why">${esc(a.why)}</div></div>`;
+    }).join("");
+    $("axNote").textContent = s.prev_asof ? "흰 세로선은 4주 전 위치입니다. 시장 불안과 한국 시장은 종합 점수에 들어가지 않습니다." : "";
+    $("questions").innerHTML = s.questions.map((q) => `<li>${esc(q)}</li>`).join("");
+    $("flips").innerHTML = s.flips.map((f) => `<li><div class="ind-head"><b>${esc(f.name)}</b><span class="flip-now">${esc(f.now)}</span></div><div class="ax-why">${esc(f.cond)}</div></li>`).join("");
+  }
+
   // 참고 카드: 우호/비우호 색을 쓰지 않고 상태만 적는다
   function renderOutlook(o) {
     const items = o?.items || [];
@@ -232,9 +261,9 @@
     if (d.missing && d.missing.length) banner(`일부 데이터 누락: ${d.missing.join(", ")}`);
 
     drawGauge(d.score);
-    $("regime").textContent = `${signed(d.score)} · ${d.regime.label}`;
-    $("regime").style.color = toneColor(d.score);
-    $("regimeDesc").textContent = d.regime.desc;
+    $("regime").textContent = `종합 ${signed(d.score)}점 · ${d.regime.label}`;
+    $("regime").style.color = css({ strong_on: "--good", on: "--good", off: "--bad", strong_off: "--bad" }[d.regime.key] || "--neutral");
+    renderSummary(d);
 
     $("stance").textContent = d.brief.stance;
     $("leadership").textContent = d.brief.leadership ? "🏁 " + d.brief.leadership : "";
@@ -285,6 +314,7 @@
         ` 참고로 '점수 15 이상일 때만 보유'는 연 ${pct(v.score_on.cagr)}·최대낙폭 ${pct(v.score_on.mdd)}, 그냥 보유는 연 ${pct(v.bh.cagr)}·최대낙폭 ${pct(v.bh.mdd)}였고, 낙폭 감소는 대부분 2008년 구간에서 나왔습니다.`;
       $("validationLink").href = v.report_url;
       $("validationCard").hidden = false;
+      $("limitLine").hidden = !!v.predictive;
     } catch (_) {}
   }
 

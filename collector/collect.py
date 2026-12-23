@@ -29,6 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import engine  # noqa: E402
 import outlook  # noqa: E402
 import stress  # noqa: E402
+import summary  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "docs" / "data"
@@ -302,6 +303,12 @@ def main():
     except Exception as e:  # noqa: BLE001
         print(f"  참고지표 실패: {e}", flush=True)
         result["outlook"] = None
+    try:  # 한눈에 보기: 위 결과를 정리만 한다
+        prev4 = engine.evaluate(fred, px, pd.Timestamp(result["asof"]) - pd.Timedelta(days=28))
+        result["summary"] = summary.build(result, prev4)
+    except Exception as e:  # noqa: BLE001
+        print(f"  요약 실패: {e}", flush=True)
+        result["summary"] = None
     result["generated_at"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
     result["sample"] = sample
     result["missing"] = missing

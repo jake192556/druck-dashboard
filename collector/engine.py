@@ -446,14 +446,13 @@ def _brief(total, pillars, korea) -> dict:
     # 드러켄밀러 핵심: 유동성(원인) vs 시장(확인)의 일치/불일치
     if liq is None or mkt is None:
         stance = "데이터가 부족해 판단을 보류합니다."
-    elif liq > 0 and mkt > 0:
-        stance = "유동성과 시장 내부 지표가 함께 우호적인 상태입니다."
-    elif liq > 0 and mkt <= 0:
-        stance = "유동성은 우호적이지만 시장 내부 지표는 아직 따라오지 않는 상태입니다."
-    elif liq <= 0 and mkt > 0:
-        stance = "시장 내부 지표는 강하지만 유동성은 역풍인 상태입니다."
     else:
-        stance = "유동성과 시장 내부 지표가 함께 약한 상태입니다."
+        # 화면 색과 같은 ±15 기준. 0 근처를 '역풍'이라고 부르지 않는다.
+        def word(v):
+            return "우호적" if v >= 15 else "비우호적" if v <= -15 else "중립"
+        a, b = word(liq), word(mkt)
+        stance = (f"유동성과 시장 지표(업종·추세)가 모두 {a}입니다." if a == b
+                  else f"유동성은 {a}, 시장 지표(업종·추세)는 {b}입니다.")
 
     weight = {p["id"]: p["weight"] for p in pillars}
     flat = [(i, weight[p["id"]]) for p in pillars for i in p["indicators"] if not i["info"]]
