@@ -227,8 +227,8 @@
      "name": "구리/금 비율",
      "value": null,
      "unit": "",
-     "change": -2.045,
-     "change_label": "3개월 상대 -2.0%p",
+     "change": -2.918,
+     "change_label": "3개월 상대 -2.9%p",
      "signal": 0,
      "note": "중립",
      "info": false
@@ -311,9 +311,9 @@
     "id": "usdkrw",
     "pillar": "korea",
     "name": "원/달러 환율",
-    "value": 1333.12,
+    "value": 1333.81,
     "unit": "원",
-    "change": -1.945,
+    "change": -1.894,
     "change_label": "3개월 -1.9%",
     "signal": 0,
     "note": "환율 안정",
@@ -948,7 +948,7 @@
    }
   ]
  },
- "generated_at": "2026-12-25T03:25+00:00",
+ "generated_at": "2026-12-25T09:11+00:00",
  "sample": false,
  "missing": [],
  "charts": {
