@@ -227,8 +227,8 @@
      "name": "구리/금 비율",
      "value": null,
      "unit": "",
-     "change": -3.379,
-     "change_label": "3개월 상대 -3.4%p",
+     "change": -3.149,
+     "change_label": "3개월 상대 -3.1%p",
      "signal": -1,
      "note": "성장 둔화·안전선호",
      "info": false
@@ -287,10 +287,10 @@
     "id": "trend_^KS11",
     "pillar": "korea",
     "name": "코스피 추세",
-    "value": 5229.56,
+    "value": 5207.28,
     "unit": "",
-    "change": -19.288,
-    "change_label": "200일선 대비 -19.3%",
+    "change": -19.631,
+    "change_label": "200일선 대비 -19.6%",
     "signal": -1,
     "note": "200일선 아래 + 200일선 하락 — 하락 추세",
     "info": false
@@ -299,10 +299,10 @@
     "id": "trend_^KQ11",
     "pillar": "korea",
     "name": "코스닥 추세",
-    "value": 754.59,
+    "value": 756.01,
     "unit": "",
-    "change": -16.007,
-    "change_label": "200일선 대비 -16.0%",
+    "change": -15.849,
+    "change_label": "200일선 대비 -15.8%",
     "signal": -1,
     "note": "200일선 아래 + 200일선 하락 — 하락 추세",
     "info": false
@@ -311,10 +311,10 @@
     "id": "usdkrw",
     "pillar": "korea",
     "name": "원/달러 환율",
-    "value": 1334.18,
+    "value": 1328.98,
     "unit": "원",
-    "change": -1.208,
-    "change_label": "3개월 -1.2%",
+    "change": -1.593,
+    "change_label": "3개월 -1.6%",
     "signal": 0,
     "note": "환율 안정",
     "info": false
@@ -948,7 +948,7 @@
    }
   ]
  },
- "generated_at": "2026-12-29T03:58+00:00",
+ "generated_at": "2026-12-29T04:59+00:00",
  "sample": false,
  "missing": [],
  "charts": {
