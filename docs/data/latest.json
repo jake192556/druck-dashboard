@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-29",
- "score": 5,
+ "score": 2,
  "regime": {
   "key": "neutral",
   "label": "중립",
@@ -135,7 +135,7 @@
    "id": "internals",
    "name": "시장 내부 신호",
    "weight": 0.25,
-   "score": 0,
+   "score": -12,
    "indicators": [
     {
      "id": "rs_KRE",
@@ -227,10 +227,10 @@
      "name": "구리/금 비율",
      "value": null,
      "unit": "",
-     "change": -1.914,
-     "change_label": "3개월 상대 -1.9%p",
-     "signal": 0,
-     "note": "중립",
+     "change": -3.086,
+     "change_label": "3개월 상대 -3.1%p",
+     "signal": -1,
+     "note": "성장 둔화·안전선호",
      "info": false
     }
    ]
@@ -287,10 +287,10 @@
     "id": "trend_^KS11",
     "pillar": "korea",
     "name": "코스피 추세",
-    "value": 5167.23,
+    "value": 5177.8,
     "unit": "",
-    "change": -20.228,
-    "change_label": "200일선 대비 -20.2%",
+    "change": -20.066,
+    "change_label": "200일선 대비 -20.1%",
     "signal": -1,
     "note": "200일선 아래 + 200일선 하락 — 하락 추세",
     "info": false
@@ -299,10 +299,10 @@
     "id": "trend_^KQ11",
     "pillar": "korea",
     "name": "코스닥 추세",
-    "value": 774.11,
+    "value": 779.11,
     "unit": "",
-    "change": -13.663,
-    "change_label": "200일선 대비 -13.7%",
+    "change": -13.107,
+    "change_label": "200일선 대비 -13.1%",
     "signal": -1,
     "note": "200일선 아래 + 200일선 하락 — 하락 추세",
     "info": false
@@ -311,10 +311,10 @@
     "id": "usdkrw",
     "pillar": "korea",
     "name": "원/달러 환율",
-    "value": 1334.88,
+    "value": 1332.01,
     "unit": "원",
-    "change": -1.618,
-    "change_label": "3개월 -1.6%",
+    "change": -1.83,
+    "change_label": "3개월 -1.8%",
     "signal": 0,
     "note": "환율 안정",
     "info": false
@@ -334,7 +334,7 @@
   ]
  },
  "brief": {
-  "headline": "종합 +5점 · 중립",
+  "headline": "종합 +2점 · 중립",
   "stance": "유동성과 시장 지표(업종·추세)가 모두 우호적입니다.",
   "leadership": "주도: 소매, 운송 / 부진: 반도체",
   "korea": "한국 시장 신호 약함 — 환율과 외국인 흐름 확인 필요",
@@ -896,7 +896,7 @@
     "id": "internals",
     "name": "업종 흐름",
     "state": "neutral",
-    "pos": 0,
+    "pos": -12,
     "prev": 12,
     "why": "운송 강세, 소매 강세 ↔ 지역은행 약세, 반도체 약세"
    },
@@ -948,7 +948,7 @@
    }
   ]
  },
- "generated_at": "2026-12-30T03:46+00:00",
+ "generated_at": "2026-12-30T09:31+00:00",
  "sample": false,
  "missing": [],
  "charts": {
