@@ -227,8 +227,8 @@
      "name": "구리/금 비율",
      "value": null,
      "unit": "",
-     "change": 7.562,
-     "change_label": "3개월 상대 +7.6%p",
+     "change": 6.69,
+     "change_label": "3개월 상대 +6.7%p",
      "signal": 1,
      "note": "실물경기 기대 상승",
      "info": false
@@ -754,7 +754,7 @@
    ],
    [
     "2026-09-11",
-    29
+    30
    ],
    [
     "2026-09-18",
@@ -948,7 +948,7 @@
    }
   ]
  },
- "generated_at": "2027-01-01T04:05+00:00",
+ "generated_at": "2027-01-01T09:55+00:00",
  "sample": false,
  "missing": [],
  "charts": {
